@@ -3,6 +3,7 @@ import useConversation from './../../zustand/useConversation';
 import MessageInput from './MessageInput';
 import Messages from './Messages';
 import { TiMessages } from "react-icons/ti";
+import { useAuthContext } from '../../context/AuthContext';
 
 const MessageContainer = () => { 
   const {selectedConversation, setSelectedConversation} = useConversation();
@@ -33,16 +34,27 @@ const MessageContainer = () => {
 export default MessageContainer
 
 const NoChatSelected = () => {
+  const { authUser } = useAuthContext();
+
+  const getGenderEmoji = (gender) => {
+    if (gender === "male") return "👦";
+    if (gender === "female") return "👧";
+    return "✴️"; // fallback if gender is not defined
+  };
+
   return (
-    <div className='flex items-center justify-center w-full h-full'>
-      <div className='px-4 text-center sm:text-lg md:text-xl text-gray-200 font-semiblod flex flex-cil items-center gap-2'>
-        <p>Welcome 👋 John Doe 🧒</p>
-        <p>Select a chat to start messaging</p>
-        <TiMessages className='text-3xl md:text-6xl text-center' />
-      </div>
+    <div className="flex flex-col items-center justify-center h-full text-center text-white px-4">
+      <p className="text-2xl md:text-3xl font-semibold mb-2">
+        Welcome 👋 <span className="capitalize">{authUser?.fullName}</span>{" "}
+        <span>{getGenderEmoji(authUser?.gender)}</span>
+      </p>
+      <p className="text-lg md:text-xl mb-6">Select a chat to start messaging</p>
+      <TiMessages className="text-4xl md:text-6xl opacity-80" />
     </div>
-  )
-}
+  );
+};
+
+
 
 
 
