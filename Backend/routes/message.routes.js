@@ -5,7 +5,7 @@ import  protectRoute  from "../middlewares/protectRoute.js"; // Adjust path if n
 
 const router = express.Router();
 
-router.get("/:id", protectRoute, getMessage);
+router.get("/chat/:id", protectRoute, getMessage);
 router.post("/send/:id", protectRoute, sendMessage);
 
 export default router;
