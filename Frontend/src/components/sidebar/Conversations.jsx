@@ -1,53 +1,41 @@
-import React from 'react'
+import React, { useEffect } from 'react';
 import Conversation from './Conversation';
 import useGetConversations from '../../hooks/useGetConversations';
 import { getRandomEmoji } from '../../utils/emojis';
+import useConversation from '../../zustand/useConversation';
 
-const Conversations = () => {
+const Conversations = ()=> {
   const { loading, conversations } = useGetConversations();
+  const { selectedConversation, setSelectedConversation } = useConversation();
 
-  if (!conversations) return null; // handle undefined
+  // When a conversation is clicked
+  const handleSelect = (conversation) => {
+    setSelectedConversation(conversation);
+    localStorage.setItem('selectedConversationId', conversation._id); // Save to localStorage
+  };
+
+  
 
   return (
     <div className='py-2 flex flex-col overflow-auto'>
       {conversations.map((conversation, idx) => (
-        <Conversation 
-          key={conversation.id || idx}
-          conversation={conversation}
-          emoji={getRandomEmoji()}
-          lastIdx={idx === conversations.length - 1}
-        />
+        <div
+          key={conversation._id || idx}
+          onClick={() => handleSelect(conversation)}
+          className={`cursor-pointer rounded p-2 hover:bg-sky-500 transition ${
+            selectedConversation?._id === conversation._id ? 'bg-sky-500 text-white' : ''
+          }`}
+        >
+          <Conversation 
+            conversation={conversation}
+            emoji={getRandomEmoji()}
+            lastIdx={idx === conversations.length - 1}
+          />
+        </div>
       ))}
-
-      {loading ? <span className='loading loading-spinner mx-auto'></span> : null}
+      {loading && <span className='loading loading-spinner mx-auto'></span>}
     </div>
   );
 };
 
 export default Conversations;
-
-
-
-
-
-
-
-// STARTED CODE SNIPPET
-
-// import React from 'react'
-// import Conversation from './Conversation';
-
-// const Conversations = () => {
-//   return (
-//     <div className='py-2 flex flex-col overflow-auto'>
-//         <Conversation />
-//         <Conversation />
-//         <Conversation />
-//         <Conversation />
-//         <Conversation />
-//         <Conversation />
-//     </div>
-//   )
-// }
-
-// export default Conversations

@@ -11,7 +11,7 @@ const MessageContainer = () => {
   useEffect(() => {
     
     // cleanup function (unmounts)
-    return () => setSelectedConversation(null)
+    return () => setSelectedConversation(null);
   },[setSelectedConversation])
   return ( 
     <div className='md:min-w-[450px] flex flex-col'> 

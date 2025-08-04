@@ -28,8 +28,8 @@ export const sendMessage = async(req, res) => {
         conversation.messages.push(newMessage._id);
     }
 
-    // await conversation.save();  // it will take 1 sec
-    // await newMessage.save(); // it will take 2 sec
+      //  await conversation.save();  // it will take 1 sec
+      //  await newMessage.save(); // it will take 2 sec
 
     // this will run in parallel
     await Promise.all([conversation.save(), newMessage.save()]);
@@ -38,7 +38,7 @@ export const sendMessage = async(req, res) => {
     const receiverSocketId = getReceviverSocketId(receiverId);
     if(receiverSocketId) {
         // io.to(<socket_id>).emit() used to send events to specific client
-        io.to(receiverSocketId).emit("newMessage",newMessage)
+        io.to(receiverSocketId).emit("newMessage",newMessage);
     }
 
     res.status(201).json(newMessage);
